@@ -119,6 +119,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   max-width: 1200px;
   width: 100%;
 }
@@ -141,19 +142,35 @@ body {
   object-fit: cover;
 }
 
-.html-body .container-2 {
+.html-body .header-nav,
+.html-body .header-actions,
+.html-body .apk-link {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 32px;
-  position: relative;
+  gap: 12px;
 }
 
-.html-body .container-3 {
-  display: inline-flex;
-  align-items: center;
-  gap: 36px;
-  position: relative;
+.html-body .header-nav {
+  gap: clamp(16px, 2.8vw, 36px);
+}
+
+.html-body .apk-link {
+  height: 40px;
+  font-family: "Roboto", sans-serif;
+  gap: 6px;
+  padding: 0 14px;
+  color: #b80014;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid #e7bdb8;
+  border-radius: 6px;
+}
+
+.html-body .apk-link:hover,
+.html-body .apk-link[aria-current] {
+  background: #fceced;
+  border-color: #b80014;
 }
 
 .html-body .div-2 {
@@ -164,12 +181,10 @@ body {
   flex: 0 0 auto;
 }
 
-.html-body .text-wrapper {
-  position: relative;
+.html-body .nav-link {
   display: flex;
   align-items: center;
-  width: fit-content;
-  margin-top: -1px;
+  min-height: 40px;
   font-family: "Roboto", sans-serif;
   font-weight: 600;
   color: #1a1c1c;
@@ -181,8 +196,20 @@ body {
   text-decoration: none;
 }
 
-.html-body .nav-link:hover {
+.html-body .nav-link:hover,
+.html-body .nav-link[aria-current] {
   color: #b80014;
+}
+
+.html-body .button:focus-visible {
+  outline: 2px solid #b80014;
+  outline-offset: 3px;
+}
+
+/* Keep anchor positions stable while the section fades in. */
+#hero, #features, #showcase, #trial {
+  transform: none;
+  scroll-margin-top: 80px;
 }
 
 /* Header Button */
@@ -1909,43 +1936,57 @@ body {
   }
 }
 
-/* 3. Mobile Phones (< 768px) */
-@media (max-width: 767px) {
+/* Two-row navigation on smaller screens */
+@media (max-width: 900px) {
   .html-body .shared-header {
-    padding: 12px 16px;
+    padding: 10px 16px 0;
   }
 
   .html-body .header-inner {
-    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .html-body .delixi-khoakim {
-    width: 130px;
-    height: 32px;
+    width: clamp(100px, 32vw, 150px);
+    height: auto;
   }
 
-  .html-body .container-2 {
-    display: none;
+  .html-body .header-actions {
+    gap: 8px;
   }
 
-  .html-body .container-3 {
-    gap: 16px;
+  .html-body .header-nav {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+    border-top: 1px solid #f1dedd;
   }
 
-  .html-body .text-wrapper {
-    font-size: 11.4px;
+  .html-body .nav-link {
+    font-size: clamp(11px, 3.3vw, 14px);
+    min-height: 44px;
   }
 
-  .html-body .button {
-    min-width: 100px;
-    height: 36px;
-    padding: 0 12px;
+  .html-body .header-actions .button,
+  .html-body .apk-link {
+    min-width: 0;
+    padding: 0 clamp(8px, 2.5vw, 16px);
   }
 
-  .html-body .text {
-    font-size: 11.4px;
+  .html-body .header-actions .text,
+  .html-body .apk-link {
+    font-size: clamp(11px, 3.1vw, 13px);
   }
 
+  #hero, #features, #showcase, #trial {
+    scroll-margin-top: 114px;
+  }
+}
+
+/* 3. Mobile Phones (< 768px) */
+@media (max-width: 767px) {
   .html-body .hero-section {
     padding: 48px 16px 64px;
   }
@@ -2066,14 +2107,6 @@ body {
 
 /* 4. Small Mobile Screen (< 420px) */
 @media (max-width: 420px) {
-  .html-body .container-3 {
-    gap: 10px;
-  }
-
-  .html-body .text-wrapper {
-    font-size: 9.8px;
-  }
-
   .html-body .qu-n-l-n-h-ng-th-ng {
     font-size: 23.9px;
   }
@@ -2190,6 +2223,72 @@ body {
   gap: 12px;
   color: #737575;
   font-size: 10.9px;
+}
+
+/* Android downloads */
+.html-body .android-page {
+  flex: 1;
+  font-family: "Roboto", sans-serif;
+}
+
+.apk-panel {
+  width: min(820px, 100% - 32px);
+  margin: clamp(24px, 5vw, 48px) auto;
+  background: #fff;
+  border: 1px solid #e7bdb8;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+}
+
+.apk-status:not([hidden]) {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 56px 20px;
+  text-align: center;
+  color: #5d3f3c;
+}
+
+.apk-status svg {
+  color: #b80014;
+}
+
+.apk-panel ul, .apk-panel h2, .apk-panel p {
+  margin: 0;
+  padding: 0;
+}
+
+.apk-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.apk-item + .apk-item {
+  border-top: 1px solid #f1dedd;
+}
+
+.apk-name {
+  color: #1a1c1c;
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.apk-item .apk-meta {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #5d3f3c;
+}
+
+@media (max-width: 480px) {
+  .apk-item {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
 }
 
 /* Subpage Main Content Container */
@@ -2707,6 +2806,7 @@ body {
    FOOTER NAVIGATION ENHANCEMENT
    ========================================================================== */
 .html-body .footer-nav-links {
+  font-family: "Roboto", sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2730,6 +2830,7 @@ body {
 }
 
 .html-body .footer-contact-info {
+  font-family: "Roboto", sans-serif;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2777,6 +2878,7 @@ body {
 
   .html-body .policy-card {
     padding: 24px;
+    scroll-margin-top: 114px;
   }
 
   .html-body .form-card {
