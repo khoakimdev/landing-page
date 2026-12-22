@@ -2,7 +2,7 @@
 
 ## Phát hành APK cho Android
 
-Trang `/android.html` đọc các bản phát hành công khai của [khoakimdev/landing-page](https://github.com/khoakimdev/landing-page/releases) qua GitHub API. Trang chỉ hiển thị tệp APK đã tải lên thành công, bỏ qua bản nháp và bản thử nghiệm, sắp theo ngày phát hành mới nhất trước. Nếu API gặp lỗi hoặc giới hạn lượt gọi, khách có thể mở GitHub Releases từ liên kết dự phòng.
+Trang `/android.html` lấy bản được đánh dấu **Latest** từ [GitHub Releases](https://github.com/khoakimdev/landing-page/releases). Đính kèm một APK dùng chung cho các kiến trúc CPU và đánh dấu bản phát hành mới nhất. Nếu API không phản hồi, nút tải sẽ mở trang Latest để người dùng chọn tệp trong Assets.
 
 1. Đặt APK đã ký trong thư mục `apk/` trên máy. Ghi phiên bản vào tên tệp để khách dễ nhận biết. Git và Docker bỏ qua các APK trong thư mục này.
 2. Vào **Releases → Draft a new release**, tạo tag mới (ví dụ `v1.1.1`), đính kèm APK và chọn **Publish release**. Hoặc dùng GitHub CLI từ thư mục dự án.
@@ -21,3 +21,7 @@ docker run --rm -p 3063:80 delixi-landing
 ```
 
 Mở [trang Android](http://localhost:3063/android.html).
+
+## Đầu trang
+
+Sửa logo, menu và nút điều hướng trong `header.js`. Cả bốn trang dùng chung tệp này.

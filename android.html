@@ -4,75 +4,61 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta charset="utf-8" />
-    <title>Tải DELIXI Mobile cho Android | Delixi Khoa Kim</title>
-    <meta name="description" content="Danh sách các phiên bản DELIXI Mobile cho Android và tệp APK để tải xuống." />
+    <title>Tải và cài đặt DELIXI Mobile cho Android | Delixi Khoa Kim</title>
+    <meta name="description" content="Tải APK DELIXI Mobile mới nhất và xem hướng dẫn từng bước để cài ứng dụng trên điện thoại Android." />
     <link rel="icon" type="image/jpeg" href="img/favicon.jfif" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="globals.css">
     <link rel="stylesheet" href="style.css">
+    <script src="header.js" defer></script>
     <script src="android.js" defer></script>
 </head>
 
 <body>
     <div class="html-body">
         <div class="div">
-            <header class="shared-header">
-                <div class="header-inner">
-                    <a href="index.html" class="logo-link" title="Về trang chủ Delixi Khoa Kim">
-                        <img class="delixi-khoakim" src="img/delixi-khoakim-logo.png" alt="Delixi Khoa Kim Logo" />
-                    </a>
-                    <nav class="header-nav" aria-label="Điều hướng chính">
-                        <a href="index.html#features" class="nav-link">Tính năng</a>
-                        <a href="index.html#showcase" class="nav-link">Giao diện</a>
-                        <a href="chinh-sach.html" class="nav-link">Chính sách</a>
-                        <a href="xoa-tai-khoan.html" class="nav-link">Xóa tài khoản</a>
-                    </nav>
-                    <div class="header-actions">
-                        <a href="android.html" class="apk-link" aria-current="page">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
-                            </svg>
-                            Tải APK
-                        </a>
-                        <a href="index.html" class="button">
-                            <span class="text">Về trang chủ</span>
-                        </a>
-                    </div>
-                </div>
-            </header>
+            <header class="shared-header"></header>
 
             <main class="main android-page">
-                <section class="subpage-hero">
-                    <div class="subpage-hero-inner">
-                        <img src="img/android.svg" width="72" height="42" alt="" />
-                        <h1 class="subpage-title">Tải DELIXI Mobile cho Android</h1>
-                        <p class="subpage-subtitle" hidden>Chọn phiên bản để tải tệp APK về thiết bị.</p>
-                    </div>
-                </section>
-                <section class="apk-panel" aria-label="Danh sách phiên bản Android">
-                    <div class="apk-status" role="status">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 3v10m-4-4 4 4 4-4M7 6H6l-3 8v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5l-3-8h-1M3 14h4l2 3h6l2-3h4" />
+                <section class="apk-intro">
+                    <img src="img/android.svg" width="56" height="33" alt="" />
+                    <h1>Tải và cài đặt <span>DELIXI Mobile</span></h1>
+                    <p>Tải phiên bản dành cho thiết bị Android</p>
+                    <a id="apk-download" href="https://github.com/khoakimdev/landing-page/releases/latest">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
                         </svg>
-                        <p id="apk-message">Đang tải danh sách phiên bản…</p>
-                        <a id="apk-fallback" hidden href="https://github.com/khoakimdev/landing-page/releases">Tải APK trên GitHub Releases</a>
-                    </div>
-                    <ul id="apk-list"></ul>
-                    <template id="apk-item">
-                        <li class="apk-item">
-                            <div>
-                                <h2 class="apk-name"></h2>
-                                <p class="apk-meta"></p>
-                            </div>
-                            <a class="button" download>
-                                <span class="text">Tải xuống</span>
-                            </a>
+                        <span>Tải APK từ GitHub</span>
+                    </a>
+                    <p id="apk-info" role="status">Đang tìm phiên bản mới nhất…</p>
+                </section>
+                <section class="install-guide" aria-labelledby="guide-title">
+                    <h2 id="guide-title">Cách cài đặt sau khi tải xuống</h2>
+                    <ol>
+                        <li>
+                            <img src="img/apk-folder.svg" alt="Mục Tải xuống trong ứng dụng Tệp" />
+                            <h3>Mở mục Tải xuống</h3>
+                            <p>Chờ tải xong, mở <strong>Tệp</strong> (Files hoặc File của bạn) rồi chọn <strong>Tải xuống</strong>.</p>
                         </li>
-                    </template>
+                        <li>
+                            <img src="img/apk-file.svg" alt="Tệp có đuôi .apk trong thư mục Tải xuống" />
+                            <h3>Chọn tệp APK</h3>
+                            <p>Nhấn vào tệp <strong id="apk-name">.apk</strong> vừa tải. Bạn cũng có thể mở tệp từ thông báo tải xuống.</p>
+                        </li>
+                        <li>
+                            <img src="img/apk-permission.svg" alt="Công tắc Cho phép từ nguồn này trong cài đặt Android" />
+                            <h3>Cấp quyền nếu cần</h3>
+                            <p>Nếu điện thoại yêu cầu, chọn <strong>Cài đặt</strong>, bật <strong>Cho phép từ nguồn này</strong> rồi quay lại. Nếu không có yêu cầu này, sang bước 4.</p>
+                        </li>
+                        <li>
+                            <img src="img/apk-install.svg" alt="Nút Cài đặt trong hộp thoại xác nhận của Android" />
+                            <h3>Cài và mở ứng dụng</h3>
+                            <p>Nhấn <strong>Cài đặt</strong> hoặc <strong>Cập nhật</strong>. Khi điện thoại báo đã cài xong, chọn <strong>Mở</strong> để dùng DELIXI Mobile.</p>
+                        </li>
+                    </ol>
+                    <p class="install-note">Chỉ cấp quyền cho ứng dụng vừa mở tệp APK từ trang này. Sau khi cài xong, hãy tắt lại quyền ở bước 3. Tên các mục có thể khác tùy điện thoại.</p>
                 </section>
             </main>
             <footer class="section-trust" id="trust">
