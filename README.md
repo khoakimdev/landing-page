@@ -1,29 +1,23 @@
 # DELIXI Landing Page
 
-## Tải ứng dụng Android
+## Phát hành APK cho Android
 
-Trang `/android.html` đọc danh sách tệp từ `/apk/` qua Nginx. Đặt tệp APK trực tiếp trong thư mục `apk/` và ghi số phiên bản trong tên tệp, ví dụ `DELIXI-1.2.3.apk`. Trang hiển thị tên tệp và xếp theo thời gian cập nhật, mới nhất trước.
+Trang `/android.html` đọc các bản phát hành công khai của [khoakimdev/landing-page](https://github.com/khoakimdev/landing-page/releases) qua GitHub API. Trang chỉ hiển thị tệp APK đã tải lên thành công, bỏ qua bản nháp và bản thử nghiệm, sắp theo ngày phát hành mới nhất trước. Nếu API gặp lỗi hoặc giới hạn lượt gọi, khách có thể mở GitHub Releases từ liên kết dự phòng.
+
+1. Đặt APK đã ký trong thư mục `apk/` trên máy. Ghi phiên bản vào tên tệp để khách dễ nhận biết. Git và Docker bỏ qua các APK trong thư mục này.
+2. Vào **Releases → Draft a new release**, tạo tag mới (ví dụ `v1.1.1`), đính kèm APK và chọn **Publish release**. Hoặc dùng GitHub CLI từ thư mục dự án.
+
+```sh
+gh release create v1.1.1 apk/app-release-v1.1.1.apk --title "DELIXI Mobile 1.1.1" --notes "Bản Android 1.1.1"
+```
+
+3. Tải lại `/android.html` và kiểm tra nút tải. Các lần phát hành APK sau không cần build lại image hoặc gắn thư mục APK vào Nginx.
 
 ## Chạy bằng Docker
 
-Chạy hai lệnh sau từ thư mục dự án.
-
 ```sh
 docker build -t delixi-landing .
-docker run --rm -p 3063:80 -v "${PWD}/apk:/usr/share/nginx/html/apk:ro" delixi-landing
+docker run --rm -p 3063:80 delixi-landing
 ```
 
-Mở [trang Android](http://localhost:3063/android.html). Khi đã gắn thư mục như trên, chỉ cần thêm hoặc xóa tệp rồi tải lại trang. Mở trực tiếp tệp HTML sẽ không có dịch vụ liệt kê tệp của Nginx.
-
-## Triển khai bằng Docker Compose
-
-Dùng image được build từ phiên bản này. Để cập nhật APK độc lập với image, thêm cấu hình sau vào service `app`.
-
-```yaml
-volumes:
-  - ${APK_DIR:-./apk}:/usr/share/nginx/html/apk:ro
-```
-
-Trên TrueNAS, đặt `APK_DIR` thành đường dẫn tuyệt đối đến thư mục chứa APK trên máy chủ. Nếu bỏ qua biến này, Compose dùng thư mục `apk/` cạnh tệp Compose. Thư mục được gắn sẽ thay thế nội dung `apk/` có sẵn trong image.
-
-Chỉ lưu tệp công khai trong thư mục này. Nginx trả về tên và thông tin của các mục trong thư mục, còn giao diện chỉ hiển thị tệp có đuôi `.apk`.
+Mở [trang Android](http://localhost:3063/android.html).
